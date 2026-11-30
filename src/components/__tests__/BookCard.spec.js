@@ -30,6 +30,7 @@ describe('BookCard', () => {
     expect(wrapper.text()).toContain('Le Petit Prince')
     expect(wrapper.text()).toContain('Antoine de Saint-Exupéry')
     expect(wrapper.text()).toContain('Disponible')
+    expect(wrapper.find('.book-card__cover').attributes('src')).toContain('/covers/petit-prince.svg')
   })
 
   it('émet un événement toggle-favorite au clic sur le bouton favori', async () => {

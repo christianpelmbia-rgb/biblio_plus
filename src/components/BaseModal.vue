@@ -4,13 +4,41 @@ import { ref, watch, nextTick } from 'vue'
 const props = defineProps({ open: Boolean, title: String })
 const emit = defineEmits(['close'])
 const dialog = ref(null)
+let previousFocus = null
+
+function trapFocus(event) {
+  const focusable = dialog.value?.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )
+
+  if (!focusable?.length) {
+    event.preventDefault()
+    dialog.value?.focus()
+    return
+  }
+
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
 
 watch(
   () => props.open,
   async (isOpen) => {
     if (isOpen) {
+      previousFocus = document.activeElement
       await nextTick()
       dialog.value?.focus()
+    } else if (previousFocus instanceof HTMLElement) {
+      previousFocus.focus()
+      previousFocus = null
     }
   }
 )
@@ -24,6 +52,7 @@ watch(
         class="modal"
         @click.self="emit('close')"
         @keydown.esc="emit('close')"
+        @keydown.tab="trapFocus"
       >
         <div
           ref="dialog"

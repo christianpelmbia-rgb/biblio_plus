@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { nextTick } from 'vue'
 import { useFavoritesStore } from '../favorites'
@@ -32,5 +32,16 @@ describe('useFavoritesStore', () => {
 
     const stored = JSON.parse(localStorage.getItem('biblio:favorites'))
     expect(stored).toEqual([3, 7])
+  })
+
+  it('continue de fonctionner si les favoris enregistrés sont corrompus', () => {
+    localStorage.setItem('biblio:favorites', '{')
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    const store = useFavoritesStore()
+
+    expect(store.ids).toEqual([])
+    expect(error).toHaveBeenCalled()
+    error.mockRestore()
   })
 })

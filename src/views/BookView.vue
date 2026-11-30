@@ -8,7 +8,7 @@ import BaseModal from '@/components/BaseModal.vue'
 
 const props = defineProps({ id: String })
 const router = useRouter()
-const { books, loading, load } = useBooks()
+const { books, loading, error, load } = useBooks()
 const reservations = useReservationsStore()
 
 const book = computed(() =>
@@ -18,6 +18,17 @@ const book = computed(() =>
 const isReserved = computed(() =>
   book.value ? reservations.has(book.value.id) : false
 )
+
+function coverUrl(cover) {
+  if (!cover) return import.meta.env.BASE_URL + 'covers/default.svg'
+  return cover.startsWith('/')
+    ? import.meta.env.BASE_URL + cover.slice(1)
+    : cover
+}
+
+function handleCoverError(event) {
+  event.currentTarget.src = import.meta.env.BASE_URL + 'covers/default.svg'
+}
 
 // État de la modale de réservation
 const openModal = ref(false)
@@ -69,12 +80,14 @@ function closeModal() {
   }
 }
 
-onMounted(async () => {
+async function loadBook() {
   await load()
-  if (!book.value) {
+  if (!error.value && !book.value) {
     router.replace({ name: 'not-found' })
   }
-})
+}
+
+onMounted(loadBook)
 </script>
 
 <template>
@@ -83,14 +96,20 @@ onMounted(async () => {
       Chargement des détails de l'ouvrage…
     </p>
 
+    <div v-else-if="error" class="status-error" role="alert">
+      <p>{{ error }}</p>
+      <BaseButton variant="primary" @click="loadBook">Réessayer</BaseButton>
+    </div>
+
     <article v-else-if="book" class="book-detail">
       <div class="book-detail__media">
         <img
-          :src="book.cover"
+          :src="coverUrl(book.cover)"
           :alt="'Couverture de ' + book.title"
           class="book-detail__cover"
           width="300"
           height="450"
+          @error="handleCoverError"
         />
       </div>
 
@@ -243,6 +262,12 @@ onMounted(async () => {
   padding: var(--space-6);
   font-size: var(--fs-300);
   color: #64748b;
+}
+
+.status-error {
+  text-align: center;
+  padding: var(--space-6);
+  color: var(--color-danger);
 }
 
 .book-detail {

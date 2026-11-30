@@ -9,7 +9,7 @@ describe('ContactView', () => {
     expect(wrapper.find('input#name').exists()).toBe(true)
     expect(wrapper.find('input#email').exists()).toBe(true)
     expect(wrapper.find('textarea#message').exists()).toBe(true)
-    expect(wrapper.text()).toContain('Envoyer le message')
+    expect(wrapper.text()).toContain("Simuler l'envoi")
   })
 
   it('affiche des erreurs de validation si le formulaire est envoyé vide', async () => {
@@ -31,6 +31,7 @@ describe('ContactView', () => {
 
     await wrapper.find('form').trigger('submit.prevent')
 
-    expect(wrapper.text()).toContain('Message envoyé avec succès')
+    expect(wrapper.text()).toContain('Démonstration terminée')
+    expect(wrapper.text()).toContain("aucun message n'a été envoyé")
   })
 })

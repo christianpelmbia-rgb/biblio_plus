@@ -1,10 +1,16 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { readStoredArray } from './storage'
 
 const KEY = 'biblio:reservations'
 
 export const useReservationsStore = defineStore('reservations', () => {
-  const items = ref(JSON.parse(localStorage.getItem(KEY) ?? '[]'))
+  const items = ref(
+    readStoredArray(
+      KEY,
+      (item) => item !== null && typeof item === 'object' && Number.isInteger(item.bookId)
+    )
+  )
 
   function add(reservation) {
     items.value.push({

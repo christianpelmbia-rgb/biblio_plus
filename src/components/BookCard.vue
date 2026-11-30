@@ -4,6 +4,17 @@ defineProps({
   favorite: { type: Boolean, default: false },
 })
 const emit = defineEmits(['toggle-favorite'])
+
+function coverUrl(cover) {
+  if (!cover) return import.meta.env.BASE_URL + 'covers/default.svg'
+  return cover.startsWith('/')
+    ? import.meta.env.BASE_URL + cover.slice(1)
+    : cover
+}
+
+function handleCoverError(event) {
+  event.currentTarget.src = import.meta.env.BASE_URL + 'covers/default.svg'
+}
 </script>
 
 <template>
@@ -15,11 +26,11 @@ const emit = defineEmits(['toggle-favorite'])
     >
       <img
         class="book-card__cover"
-        :src="book.cover"
+        :src="coverUrl(book.cover)"
         width="200"
         height="300"
         :alt="'Couverture de ' + book.title"
-        loading="lazy"
+        @error="handleCoverError"
       />
     </RouterLink>
 

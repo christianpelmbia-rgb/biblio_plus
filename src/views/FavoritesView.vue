@@ -5,7 +5,7 @@ import { useFavoritesStore } from '@/stores/favorites'
 import BookList from '@/components/BookList.vue'
 import BaseButton from '@/components/BaseButton.vue'
 
-const { books, loading, load } = useBooks()
+const { books, loading, error, load } = useBooks()
 const favorites = useFavoritesStore()
 
 onMounted(load)
@@ -26,6 +26,11 @@ const list = computed(() =>
 
     <div v-if="loading" class="status-card" role="status">
       <p>Chargement de vos favoris…</p>
+    </div>
+
+    <div v-else-if="error" class="status-card status-card--error" role="alert">
+      <p>{{ error }}</p>
+      <BaseButton variant="primary" @click="load">Réessayer</BaseButton>
     </div>
 
     <div v-else-if="list.length === 0" class="status-card">
@@ -103,5 +108,9 @@ const list = computed(() =>
 
 .status-card__empty-text {
   margin-bottom: var(--space-4);
+}
+
+.status-card--error {
+  color: var(--color-danger);
 }
 </style>

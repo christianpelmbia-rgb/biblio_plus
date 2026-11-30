@@ -39,12 +39,12 @@ function resetForm() {
     </header>
 
     <div v-if="sent" class="alert-success" role="status">
-      <h2 class="alert-success__title">✓ Message envoyé avec succès</h2>
+      <h2 class="alert-success__title">✓ Démonstration terminée</h2>
       <p class="alert-success__text">
-        Merci, votre message a bien été envoyé. L'équipe municipale vous répondra sous 48 heures.
+        Le formulaire a été validé, mais aucun message n'a été envoyé car aucun service d'envoi n'est configuré.
       </p>
       <BaseButton variant="ghost" @click="resetForm">
-        Envoyer un autre message
+        Réinitialiser le formulaire
       </BaseButton>
     </div>
 
@@ -122,7 +122,7 @@ function resetForm() {
       </div>
 
       <div class="contact-form__actions">
-        <BaseButton variant="primary">Envoyer le message</BaseButton>
+        <BaseButton variant="primary">Simuler l'envoi</BaseButton>
       </div>
     </form>
   </div>
