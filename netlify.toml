@@ -8,4 +8,4 @@
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 201
+  status = 200
