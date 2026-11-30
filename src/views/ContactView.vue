@@ -5,6 +5,8 @@ import BaseButton from '@/components/BaseButton.vue'
 const form = reactive({ name: '', email: '', message: '' })
 const touched = reactive({ name: false, email: false, message: false })
 const sent = ref(false)
+const sending = ref(false)
+const sendError = ref('')
 
 const errors = computed(() => ({
   name: form.name.trim().length < 2 ? 'Votre nom est requis (au moins 2 caractères).' : '',
@@ -14,10 +16,35 @@ const errors = computed(() => ({
 
 const isValid = computed(() => Object.values(errors.value).every(e => !e))
 
-function submit() {
+async function submit() {
   Object.keys(touched).forEach(k => (touched[k] = true))
   if (!isValid.value) return
-  sent.value = true // simulation : aucun back-end dans ce projet
+
+  sending.value = true
+  sendError.value = ''
+
+  const payload = new URLSearchParams({
+    'form-name': 'contact',
+    name: form.name,
+    email: form.email,
+    message: form.message,
+    'bot-field': '',
+  })
+
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: payload.toString(),
+    })
+
+    if (!response.ok) throw new Error('Erreur HTTP ' + response.status)
+    sent.value = true
+  } catch {
+    sendError.value = "Votre message n'a pas pu être envoyé. Veuillez réessayer."
+  } finally {
+    sending.value = false
+  }
 }
 
 function resetForm() {
@@ -26,6 +53,7 @@ function resetForm() {
   form.message = ''
   Object.keys(touched).forEach(k => (touched[k] = false))
   sent.value = false
+  sendError.value = ''
 }
 </script>
 
@@ -39,16 +67,29 @@ function resetForm() {
     </header>
 
     <div v-if="sent" class="alert-success" role="status">
-      <h2 class="alert-success__title">✓ Démonstration terminée</h2>
+      <h2 class="alert-success__title">✓ Message envoyé</h2>
       <p class="alert-success__text">
-        Le formulaire a été validé, mais aucun message n'a été envoyé car aucun service d'envoi n'est configuré.
+        Merci pour votre message. Nous vous répondrons dès que possible.
       </p>
       <BaseButton variant="ghost" @click="resetForm">
         Réinitialiser le formulaire
       </BaseButton>
     </div>
 
-    <form v-else class="contact-form" novalidate @submit.prevent="submit">
+    <form
+      v-else
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="contact-form"
+      novalidate
+      @submit.prevent="submit"
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="contact-form__honeypot">
+        <label>Ne pas remplir : <input name="bot-field" /></label>
+      </p>
       <div class="field" :class="{ 'field--invalid': touched.name && !!errors.name }">
         <label for="name" class="field__label">
           Nom et prénom <span class="field__required" aria-hidden="true">*</span>
@@ -56,6 +97,7 @@ function resetForm() {
         <input
           id="name"
           v-model="form.name"
+          name="name"
           type="text"
           class="field__input"
           @blur="touched.name = true"
@@ -80,6 +122,7 @@ function resetForm() {
         <input
           id="email"
           v-model="form.email"
+          name="email"
           type="email"
           class="field__input"
           @blur="touched.email = true"
@@ -104,6 +147,7 @@ function resetForm() {
         <textarea
           id="message"
           v-model="form.message"
+          name="message"
           class="field__textarea"
           rows="5"
           @blur="touched.message = true"
@@ -122,7 +166,12 @@ function resetForm() {
       </div>
 
       <div class="contact-form__actions">
-        <BaseButton variant="primary">Simuler l'envoi</BaseButton>
+        <p v-if="sendError" class="contact-form__error" role="alert">
+          {{ sendError }}
+        </p>
+        <BaseButton variant="primary" type="submit" :disabled="sending">
+          {{ sending ? 'Envoi en cours…' : 'Envoyer le message' }}
+        </BaseButton>
       </div>
     </form>
   </div>
@@ -231,6 +280,19 @@ function resetForm() {
 .contact-form__actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-4);
   margin-top: var(--space-2);
+}
+
+.contact-form__honeypot {
+  position: absolute;
+  left: -10000px;
+}
+
+.contact-form__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.875rem;
 }
 </style>

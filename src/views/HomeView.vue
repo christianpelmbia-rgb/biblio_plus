@@ -26,6 +26,7 @@ onMounted(load)
 <template>
   <div class="home-view">
     <section class="hero">
+      <p class="hero__eyebrow">Biblio+ · Lecture, culture, partage</p>
       <h1 class="hero__title">Bienvenue à la bibliothèque</h1>
       <p class="hero__desc">
         Découvrez notre sélection d'ouvrages, réservez vos lectures et explorez le catalogue municipal.
@@ -80,25 +81,52 @@ onMounted(load)
 }
 
 .hero {
+  position: relative;
   text-align: center;
-  padding: var(--space-6) var(--space-4);
-  background: linear-gradient(180deg, rgba(31, 111, 84, 0.08) 0%, transparent 100%);
-  border-radius: var(--radius);
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background:
+    linear-gradient(90deg, rgba(8, 24, 18, 0.78), rgba(8, 24, 18, 0.42)),
+    url('/library-background.svg') center / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: calc(var(--radius) * 1.5);
   margin-top: var(--space-4);
   margin-bottom: var(--space-6);
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+}
+
+.hero__eyebrow {
+  margin: 0 0 var(--space-4);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
 }
 
 .hero__title {
   margin: 0 0 var(--space-2) 0;
-  font-size: 2rem;
-  color: var(--color-text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 .hero__desc {
   margin: 0 auto var(--space-4) auto;
-  color: #475569;
+  color: #f1f5f9;
   max-width: 600px;
   font-size: var(--fs-400);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 .hero__actions {
@@ -110,7 +138,12 @@ onMounted(load)
 }
 
 .section-featured {
+  padding: var(--space-4);
   margin-bottom: var(--space-6);
+  border: 1px solid rgba(31, 111, 84, 0.1);
+  border-radius: calc(var(--radius) * 1.25);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 .section-featured__header {
@@ -123,14 +156,46 @@ onMounted(load)
 }
 
 .section-featured__header h2 {
+  position: relative;
   margin: 0;
   font-size: 1.5rem;
   color: var(--color-primary);
 }
 
+.section-featured__header h2::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
 .section-featured__count {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(31, 111, 84, 0.08);
   color: #64748b;
   font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .hero {
+    min-height: 340px;
+    padding: var(--space-4);
+  }
+
+  .section-featured {
+    padding: var(--space-2);
+  }
+
+  .section-featured__header {
+    align-items: flex-start;
+    gap: var(--space-2);
+    flex-direction: column;
+  }
 }
 
 .status-box {

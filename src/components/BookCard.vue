@@ -63,25 +63,35 @@ function handleCoverError(event) {
 <style scoped>
 .book-card {
   background: var(--color-surface);
-  border-radius: var(--radius);
+  border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.07);
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--color-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+
 .book-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  transform: translateY(-4px);
+  border-color: rgba(23, 98, 71, 0.28);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.13);
 }
+
 .book-card__cover {
   width: 100%;
-  height: 240px;
+  height: 260px;
   object-fit: cover;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
   display: block;
+  transition: transform 0.35s ease;
 }
+
+.book-card:hover .book-card__cover {
+  transform: scale(1.025);
+}
+
 .book-card__body {
   padding: var(--space-4);
   display: flex;
@@ -100,6 +110,7 @@ function handleCoverError(event) {
   text-decoration: none;
   transition: color 0.2s;
 }
+
 .book-card__title a:hover,
 .book-card__title a:focus-visible {
   color: var(--color-primary);
@@ -107,22 +118,29 @@ function handleCoverError(event) {
 }
 .book-card__author {
   margin: 0;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 0.9rem;
 }
 .book-card__status {
   margin: 0;
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(23, 98, 71, 0.09);
   font-weight: 600;
   font-size: 0.875rem;
   color: var(--color-primary);
 }
 .book-card__status--off {
+  background: rgba(179, 38, 30, 0.09);
   color: var(--color-danger);
 }
+
 .book-card__fav {
   margin-top: auto;
   background: transparent;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--color-border);
   padding: var(--space-2);
   border-radius: var(--radius);
   cursor: pointer;
@@ -132,6 +150,7 @@ function handleCoverError(event) {
   transition: background-color 0.2s;
 }
 .book-card__fav:hover {
-  background-color: var(--color-bg);
+  background-color: rgba(23, 98, 71, 0.08);
+  border-color: rgba(23, 98, 71, 0.35);
 }
 </style>

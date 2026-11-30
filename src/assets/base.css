@@ -1,14 +1,22 @@
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
   font-family: var(--font-base);
   color: var(--color-text);
   background: var(--color-bg);
+  background-image: radial-gradient(circle at 8% 0, rgba(23, 98, 71, 0.06), transparent 30rem);
   line-height: 1.5;
 }
 
-img { max-width: 100%; height: auto; }
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 :focus-visible {
   outline: 3px solid var(--color-primary);
@@ -19,13 +27,18 @@ img { max-width: 100%; height: auto; }
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  border: 0;
   white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }

@@ -27,7 +27,17 @@ const filtered = computed(() =>
         .toLowerCase()
         .includes(query.value.trim().toLowerCase())
     )
-    .sort((a, b) => (a[sort.value] > b[sort.value] ? 1 : -1))
+    .sort((a, b) => {
+      if (sort.value === 'year-asc') {
+        return a.year - b.year || a.title.localeCompare(b.title, 'fr')
+      }
+
+      if (sort.value === 'year-desc') {
+        return b.year - a.year || a.title.localeCompare(b.title, 'fr')
+      }
+
+      return a.title.localeCompare(b.title, 'fr', { sensitivity: 'base' })
+    })
 )
 
 const pageCount = computed(() => Math.max(1, Math.ceil(filtered.value.length / PER_PAGE)))
@@ -74,8 +84,9 @@ watch([query, category, sort], () => {
       <div class="catalogue-controls__field">
         <label for="catalog-sort" class="control-label">Trier par :</label>
         <select id="catalog-sort" v-model="sort" class="control-select">
-          <option value="title">Titre</option>
-          <option value="year">Année</option>
+          <option value="title">Titre (A à Z)</option>
+          <option value="year-asc">Année (plus ancienne)</option>
+          <option value="year-desc">Année (plus récente)</option>
         </select>
       </div>
     </section>

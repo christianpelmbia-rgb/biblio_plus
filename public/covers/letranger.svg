@@ -12,6 +12,7 @@
   <line x1="40" y1="135" x2="160" y2="135" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
   <text x="100" y="170" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">Roman</text>
   <text x="100" y="195" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">1942</text>
-  <circle cx="100" cy="240" r="18" fill="rgba(255,255,255,0.15)" />
-  <text x="100" y="246" fill="#ffffff" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle">📚</text>
+  <circle cx="100" cy="218" r="42" fill="#38bdf8" />
+  <path d="M58 236c28-18 56-18 84 0v28H58z" fill="#fde68a" />
+  <circle cx="100" cy="218" r="10" fill="#0f172a" />
 </svg>

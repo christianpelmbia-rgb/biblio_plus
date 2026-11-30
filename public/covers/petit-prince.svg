@@ -12,6 +12,10 @@
   <line x1="40" y1="135" x2="160" y2="135" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
   <text x="100" y="170" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">Jeunesse</text>
   <text x="100" y="195" fill="#94a3b8" font-size="11" font-family="system-ui, sans-serif" text-anchor="middle">1943</text>
-  <circle cx="100" cy="240" r="18" fill="rgba(255,255,255,0.15)" />
-  <text x="100" y="246" fill="#ffffff" font-size="16" font-family="system-ui, sans-serif" text-anchor="middle">📚</text>
+  <circle cx="100" cy="232" r="28" fill="#f7c948" />
+  <circle cx="100" cy="232" r="19" fill="#e2a82b" />
+  <path d="M68 208c9-23 21-36 32-36s23 13 32 36c-17-9-47-9-64 0z" fill="#d8b4fe" />
+  <circle cx="100" cy="187" r="12" fill="#f6c7a5" />
+  <path d="M91 175c2-12 16-12 18 0-5-3-13-3-18 0z" fill="#f5deb3" />
+  <path d="M100 172l-5-18 10 18z" fill="#f7c948" />
 </svg>

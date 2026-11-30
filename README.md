@@ -34,7 +34,7 @@ Dépôt GitHub : **[https://github.com/christianpelmbia-rgb/tp_vue_js-](https://
   2. `/catalogue` : Catalogue complet avec filtres et pagination ([CatalogueView.vue](./src/views/CatalogueView.vue)) — *chargement à la demande (lazy loading)*
   3. `/livres/:id` : Page détail d'un livre ([BookView.vue](./src/views/BookView.vue)) avec paramètre dynamique sous forme de prop et redirection automatique vers la 404 si l'id n'existe pas.
   4. `/favoris` : Liste des ouvrages favoris ([FavoritesView.vue](./src/views/FavoritesView.vue)).
-  5. `/contact` : Formulaire de contact avec validation réactive ([ContactView.vue](./src/views/ContactView.vue)). Le formulaire est une démonstration et n'envoie pas de message.
+  5. `/contact` : Formulaire de contact avec validation réactive ([ContactView.vue](./src/views/ContactView.vue)). Les soumissions sont traitées par les formulaires Netlify; configurez une notification e-mail dans le tableau de bord Netlify pour les recevoir par e-mail.
 - `/:pathMatch(.*)*` : Page 404 dédiée ([NotFoundView.vue](./src/views/NotFoundView.vue)).
 - **Navigation active et scroll behavior :**
   - Liens actifs soulignés automatiquement via la classe `.router-link-active`.
@@ -96,3 +96,4 @@ npm run format
 - **Build command :** `npm run build`
 - **Publish directory :** `dist`
 - **Fallback SPA :** configuré via `public/_redirects` (`/* /index.html 200`)
+- Après le déploiement, configurez au besoin une notification e-mail dans les paramètres Forms de Netlify.

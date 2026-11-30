@@ -6,7 +6,7 @@
     "category": "Jeunesse",
     "year": 1943,
     "available": true,
-    "cover": "/covers/petit-prince.svg",
+    "cover": "https://covers.openlibrary.org/b/isbn/9782070612758-L.jpg?default=false",
     "summary": "Un aviateur échoué dans le désert rencontre un jeune prince venu d'un astéroïde lointain."
   },
   {
@@ -16,7 +16,7 @@
     "category": "Roman",
     "year": 1885,
     "available": false,
-    "cover": "/covers/germinal.svg",
+    "cover": "https://covers.openlibrary.org/b/id/8236935-L.jpg?default=false",
     "summary": "La lutte des mineurs de Montsou pour de meilleures conditions de vie et de travail dans le Nord."
   },
   {
@@ -26,7 +26,7 @@
     "category": "Roman",
     "year": 1949,
     "available": true,
-    "cover": "/covers/1984.svg",
+    "cover": "https://covers.openlibrary.org/b/isbn/9782070368228-L.jpg?default=false",
     "summary": "Une dystopie où Winston Smith tente de résister à la surveillance omnipotente de Big Brother."
   },
   {
@@ -36,7 +36,7 @@
     "category": "Documentaire",
     "year": 2011,
     "available": true,
-    "cover": "/covers/sapiens.svg",
+    "cover": "https://covers.openlibrary.org/b/isbn/9782226257017-L.jpg?default=false",
     "summary": "Une exploration passionnante de l'évolution de l'Homo sapiens, des chasseurs-cueilleurs à l'ère moderne."
   },
   {
@@ -46,7 +46,7 @@
     "category": "Jeunesse",
     "year": 1997,
     "available": false,
-    "cover": "/covers/harry-potter.svg",
+    "cover": "https://covers.openlibrary.org/b/isbn/9782070643028-L.jpg?default=false",
     "summary": "Un jeune orphelin découvre le jour de ses 11 ans qu'il est un sorcier et intègre Poudlard."
   },
   {
@@ -56,7 +56,7 @@
     "category": "Roman",
     "year": 1942,
     "available": true,
-    "cover": "/covers/letranger.svg",
+    "cover": "https://covers.openlibrary.org/b/isbn/9782070360024-L.jpg?default=false",
     "summary": "Meursault traverse l'existence avec une indifférence distante jusqu'à un événement fatal sur une plage."
   },
   {
@@ -66,7 +66,7 @@
     "category": "Documentaire",
     "year": 2021,
     "available": true,
-    "cover": "/covers/monde-sans-fin.svg",
+    "cover": "https://covers.openlibrary.org/b/isbn/9782205088168-L.jpg?default=false",
     "summary": "Une bande dessinée pédagogique et documentée expliquant les enjeux énergétiques et climatiques."
   },
   {
@@ -76,7 +76,7 @@
     "category": "Roman",
     "year": 1862,
     "available": false,
-    "cover": "/covers/les-miserables.svg",
+    "cover": "https://covers.openlibrary.org/b/id/12721865-L.jpg?default=false",
     "summary": "La rédemption de Jean Valjean dans la France tourmentée du XIXe siècle, traqué par Javert."
   },
   {
@@ -86,7 +86,7 @@
     "category": "Jeunesse",
     "year": 1883,
     "available": true,
-    "cover": "/covers/ile-tresor.svg",
+    "cover": "https://covers.openlibrary.org/b/id/12968453-L.jpg?default=false",
     "summary": "Le jeune Jim Hawkins s'embarque dans une expédition périlleuse pour trouver le trésor du capitaine Flint."
   },
   {
@@ -96,7 +96,7 @@
     "category": "Documentaire",
     "year": 2010,
     "available": true,
-    "cover": "/covers/100-objets.svg",
+    "cover": "https://covers.openlibrary.org/b/id/7258451-L.jpg?default=false",
     "summary": "L'histoire de l'humanité racontée à travers 100 chefs-d'œuvre et artefacts conservés au British Museum."
   },
   {
@@ -106,7 +106,7 @@
     "category": "Documentaire",
     "year": 1947,
     "available": false,
-    "cover": "/covers/anne-frank.svg",
+    "cover": "https://covers.openlibrary.org/b/id/13115651-L.jpg?default=false",
     "summary": "Le témoignage poignant d'une jeune fille cachée avec sa famille à Amsterdam pendant l'occupation nazie."
   },
   {
@@ -116,7 +116,7 @@
     "category": "Jeunesse",
     "year": 1988,
     "available": true,
-    "cover": "/covers/matilda.svg",
+    "cover": "https://covers.openlibrary.org/b/id/12889769-L.jpg?default=false",
     "summary": "Une petite fille extraordinairement douée affronte des parents négligents et la redoutable Mlle Legourdin."
   }
 ]

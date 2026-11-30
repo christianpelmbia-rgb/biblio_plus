@@ -16,13 +16,14 @@
 
 <style scoped>
 .app-footer {
-  background: var(--color-surface);
+  background: linear-gradient(180deg, var(--color-surface), var(--color-bg));
   color: var(--color-text);
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--color-border);
   padding: var(--space-6) var(--space-4);
   margin-top: var(--space-6);
   text-align: center;
 }
+
 .app-footer__content {
   max-width: 800px;
   margin: 0 auto;
@@ -30,12 +31,26 @@
   flex-direction: column;
   gap: var(--space-2);
 }
+
 .app-footer p {
   margin: 0;
   font-size: var(--fs-400);
 }
+
+.app-footer__brand strong {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+}
+
+.app-footer__hours,
+.app-footer__contact {
+  color: var(--color-muted);
+}
+
 .app-footer a {
   color: var(--color-primary);
-  text-decoration: underline;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 </style>
