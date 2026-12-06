@@ -1,34 +1,97 @@
-/* src/assets/tokens.css — design tokens issus de la maquette */
+/* src/assets/tokens.css — Design tokens du portail Biblio+ */
 :root {
-  --color-primary: #176247;
-  --color-primary-contrast: #ffffff;
-  --color-surface: #ffffff;
-  --color-bg: #f4f6f8;
-  --color-text: #1f2d3d;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-danger: #b3261e;
+  color-scheme: light dark;
 
-  --font-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-primary: #145a41;
+  --color-primary-hover: #0e4431;
+  --color-primary-soft: rgba(20, 90, 65, 0.09);
+  --color-primary-border: rgba(20, 90, 65, 0.24);
+  --color-primary-contrast: #ffffff;
+
+  --color-accent: #b7791f;
+  --color-accent-soft: rgba(183, 121, 31, 0.12);
+
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3f1eb;
+  --color-bg: #f8f7f3;
+  --color-text: #18222f;
+  --color-text-secondary: #475569;
+  --color-muted: #5b6778;
+  --color-border: #e4e1d8;
+  --color-input-border: #cbd5e1;
+
+  --color-danger: #b3261e;
+  --color-danger-soft: rgba(179, 38, 30, 0.09);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+
+  --font-base: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --fs-300: 1.125rem;
   --fs-400: 1rem;
 
   --space-2: 0.5rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
+  --space-8: 2.25rem;
   --radius: 0.75rem;
+  --radius-lg: 1.125rem;
 }
 
-/* Thème sombre automatique basé sur les préférences de l'utilisateur */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #2dd4bf;
-    --color-primary-contrast: #0f172a;
-    --color-surface: #1e293b;
-    --color-bg: #0f172a;
+  :root:not([data-theme='light']) {
+    --color-primary: #34d399;
+    --color-primary-hover: #10b981;
+    --color-primary-soft: rgba(52, 211, 153, 0.14);
+    --color-primary-border: rgba(52, 211, 153, 0.35);
+    --color-primary-contrast: #06281e;
+
+    --color-accent: #fbbf24;
+    --color-accent-soft: rgba(251, 191, 36, 0.14);
+
+    --color-surface: #16202e;
+    --color-surface-alt: #1d293b;
+    --color-bg: #0c131d;
     --color-text: #f1f5f9;
+    --color-text-secondary: #cbd5e1;
     --color-muted: #94a3b8;
-    --color-border: #334155;
+    --color-border: #283548;
+    --color-input-border: #3b4b63;
+
     --color-danger: #f87171;
+    --color-danger-soft: rgba(248, 113, 113, 0.14);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
   }
+}
+
+:root[data-theme='dark'] {
+  --color-primary: #34d399;
+  --color-primary-hover: #10b981;
+  --color-primary-soft: rgba(52, 211, 153, 0.14);
+  --color-primary-border: rgba(52, 211, 153, 0.35);
+  --color-primary-contrast: #06281e;
+
+  --color-accent: #fbbf24;
+  --color-accent-soft: rgba(251, 191, 36, 0.14);
+
+  --color-surface: #16202e;
+  --color-surface-alt: #1d293b;
+  --color-bg: #0c131d;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-border: #283548;
+  --color-input-border: #3b4b63;
+
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
 }

@@ -42,7 +42,12 @@ const router = createRouter({
       meta: { title: 'Page non trouvée (404) — Biblio+' }
     },
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to) => {
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' }
+    }
+    return { top: 0 }
+  },
 })
 
 // Guard de navigation pour actualiser le titre de la page (critère "Pour aller plus loin")

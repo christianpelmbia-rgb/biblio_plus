@@ -86,7 +86,7 @@ watch(
 <style>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 .fade-enter-from,
 .fade-leave-to {
@@ -101,18 +101,19 @@ watch(
   z-index: 1000;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(12, 19, 29, 0.64);
+  backdrop-filter: blur(4px);
   padding: var(--space-4);
 }
 
 .modal__dialog {
-  width: 90%;
+  width: 100%;
   max-width: 32rem;
   padding: var(--space-6);
   background: var(--color-surface);
-  border-radius: var(--radius);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
   outline: none;
 }
 
@@ -120,8 +121,9 @@ watch(
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-4);
   margin-bottom: var(--space-4);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: var(--space-2);
 }
 
@@ -133,20 +135,22 @@ watch(
 
 .modal__close {
   background: transparent;
-  border: none;
-  font-size: 1.25rem;
+  border: 1px solid transparent;
+  font-size: 1.1rem;
   cursor: pointer;
-  color: #64748b;
-  padding: 0.25rem 0.5rem;
-  border-radius: var(--radius);
+  color: var(--color-muted);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .modal__close:hover,
 .modal__close:focus-visible {
   color: var(--color-text);
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--color-surface-alt);
 }
 </style>

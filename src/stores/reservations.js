@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { readStoredArray } from './storage'
 
 const KEY = 'biblio:reservations'
@@ -12,17 +12,28 @@ export const useReservationsStore = defineStore('reservations', () => {
     )
   )
 
+  const count = computed(() => items.value.length)
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(items.value))
+  }
+
   function add(reservation) {
     items.value.push({
       ...reservation,
       date: new Date().toISOString(),
     })
-    localStorage.setItem(KEY, JSON.stringify(items.value))
+    save()
+  }
+
+  function remove(bookId) {
+    items.value = items.value.filter((r) => r.bookId !== bookId)
+    save()
   }
 
   function has(bookId) {
     return items.value.some((r) => r.bookId === bookId)
   }
 
-  return { items, add, has }
+  return { items, count, add, remove, has }
 })

@@ -9,8 +9,17 @@ body {
   font-family: var(--font-base);
   color: var(--color-text);
   background: var(--color-bg);
-  background-image: radial-gradient(circle at 8% 0, rgba(23, 98, 71, 0.06), transparent 30rem);
-  line-height: 1.5;
+  background-image:
+    radial-gradient(circle at 10% -5%, var(--color-primary-soft), transparent 34rem),
+    radial-gradient(circle at 92% 10%, var(--color-accent-soft), transparent 28rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
 }
 
 img {

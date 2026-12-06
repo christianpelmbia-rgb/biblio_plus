@@ -4,15 +4,27 @@ import AppFooter from '@/components/AppFooter.vue'
 </script>
 
 <template>
-  <a href="#contenu" class="skip-link">Aller au contenu principal</a>
-  <AppHeader />
-  <main id="contenu" tabindex="-1">
-    <RouterView />
-  </main>
-  <AppFooter />
+  <div class="app-shell">
+    <a href="#contenu" class="skip-link">Aller au contenu principal</a>
+    <AppHeader />
+    <main id="contenu" class="app-main" tabindex="-1">
+      <RouterView />
+    </main>
+    <AppFooter />
+  </div>
 </template>
 
 <style scoped>
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
 .skip-link {
   position: absolute;
   top: -60px;
@@ -33,7 +45,7 @@ import AppFooter from '@/components/AppFooter.vue'
   outline-offset: 2px;
 }
 
-main:focus {
+.app-main:focus {
   outline: none;
 }
 </style>

@@ -1,14 +1,18 @@
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useBooks } from '@/composables/useBooks'
+import { useFavoritesStore } from '@/stores/favorites'
 import { useReservationsStore } from '@/stores/reservations'
+import { coverUrl, handleCoverError } from '@/composables/useBookCover'
 import BaseButton from '@/components/BaseButton.vue'
 import BaseModal from '@/components/BaseModal.vue'
+import BookList from '@/components/BookList.vue'
 
 const props = defineProps({ id: String })
 const router = useRouter()
 const { books, loading, error, load } = useBooks()
+const favorites = useFavoritesStore()
 const reservations = useReservationsStore()
 
 const book = computed(() =>
@@ -19,18 +23,19 @@ const isReserved = computed(() =>
   book.value ? reservations.has(book.value.id) : false
 )
 
-function coverUrl(cover) {
-  if (!cover) return import.meta.env.BASE_URL + 'covers/default.svg'
-  return cover.startsWith('/')
-    ? import.meta.env.BASE_URL + cover.slice(1)
-    : cover
-}
+const isFavorite = computed(() =>
+  book.value ? favorites.has(book.value.id) : false
+)
 
-function handleCoverError(event) {
-  event.currentTarget.src = import.meta.env.BASE_URL + 'covers/default.svg'
-}
+const relatedBooks = computed(() => {
+  if (!book.value) return []
+  return books.value
+    .filter((b) => b.category === book.value.category && b.id !== book.value.id)
+    .slice(0, 4)
+})
 
-// État de la modale de réservation
+const todayIso = new Date().toISOString().split('T')[0]
+
 const openModal = ref(false)
 const reservationSent = ref(false)
 
@@ -87,11 +92,30 @@ async function loadBook() {
   }
 }
 
+watch(
+  () => props.id,
+  () => {
+    if (!books.value.length) {
+      loadBook()
+    } else if (!error.value && !book.value) {
+      router.replace({ name: 'not-found' })
+    }
+  }
+)
+
 onMounted(loadBook)
 </script>
 
 <template>
   <div class="book-view-page">
+    <nav v-if="book" class="breadcrumb" aria-label="Fil d'Ariane">
+      <RouterLink to="/">Accueil</RouterLink>
+      <span aria-hidden="true">/</span>
+      <RouterLink to="/catalogue">Catalogue</RouterLink>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ book.title }}</span>
+    </nav>
+
     <p v-if="loading" class="status-loading" role="status">
       Chargement des détails de l'ouvrage…
     </p>
@@ -101,58 +125,93 @@ onMounted(loadBook)
       <BaseButton variant="primary" @click="loadBook">Réessayer</BaseButton>
     </div>
 
-    <article v-else-if="book" class="book-detail">
-      <div class="book-detail__media">
-        <img
-          :src="coverUrl(book.cover)"
-          :alt="'Couverture de ' + book.title"
-          class="book-detail__cover"
-          width="300"
-          height="450"
-          @error="handleCoverError"
+    <template v-else-if="book">
+      <article class="book-detail">
+        <div class="book-detail__media">
+          <img
+            :src="coverUrl(book.cover)"
+            :alt="'Couverture de ' + book.title"
+            class="book-detail__cover"
+            width="300"
+            height="450"
+            @error="handleCoverError"
+          />
+        </div>
+
+        <div class="book-detail__body">
+          <span class="book-detail__tag">{{ book.category }}</span>
+          <h1 class="book-detail__title">{{ book.title }}</h1>
+          <p class="book-detail__meta">
+            Par <strong>{{ book.author }}</strong> · Parution : <strong>{{ book.year }}</strong>
+          </p>
+
+          <div class="book-detail__specs">
+            <div class="spec-item">
+              <span class="spec-item__label">Disponibilité</span>
+              <span
+                class="spec-item__value book-detail__status"
+                :class="{ 'book-detail__status--off': !book.available }"
+              >
+                {{ book.available ? '● Exemplaire disponible' : '● Actuellement emprunté' }}
+              </span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-item__label">Durée de prêt</span>
+              <span class="spec-item__value">21 jours (renouvelable)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-item__label">Retrait</span>
+              <span class="spec-item__value">Accueil — 12 rue des Livres</span>
+            </div>
+          </div>
+
+          <div v-if="isReserved" class="reservation-badge" role="status">
+            ✓ Vous avez réservé cet ouvrage. <RouterLink to="/favoris#reservations">Voir mes réservations</RouterLink>
+          </div>
+
+          <div class="book-detail__desc">
+            <h2 class="book-detail__desc-title">Résumé de l'œuvre</h2>
+            <p>{{ book.summary }}</p>
+          </div>
+
+          <div class="book-detail__actions">
+            <RouterLink to="/catalogue" class="back-link">
+              ← Retour au catalogue
+            </RouterLink>
+
+            <div class="book-detail__cta-group">
+              <BaseButton
+                variant="ghost"
+                type="button"
+                @click="favorites.toggle(book.id)"
+              >
+                {{ isFavorite ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}
+              </BaseButton>
+
+              <BaseButton
+                :disabled="!book.available"
+                variant="primary"
+                @click="openModal = true"
+              >
+                {{ isReserved ? 'Réserver à nouveau' : 'Réserver ce livre' }}
+              </BaseButton>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <section v-if="relatedBooks.length" class="related-section" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="related-section__title">
+          Dans la même catégorie ({{ book.category }})
+        </h2>
+        <BookList
+          :books="relatedBooks"
+          :favorites="favorites.ids"
+          @toggle-favorite="favorites.toggle"
         />
-      </div>
+      </section>
+    </template>
 
-      <div class="book-detail__body">
-        <span class="book-detail__tag">{{ book.category }}</span>
-        <h1 class="book-detail__title">{{ book.title }}</h1>
-        <p class="book-detail__meta">
-          Auteur : <strong>{{ book.author }}</strong> · Année : <strong>{{ book.year }}</strong>
-        </p>
-
-        <p
-          class="book-detail__status"
-          :class="{ 'book-detail__status--off': !book.available }"
-        >
-          {{ book.available ? '● Exemplaire disponible' : '● Actuellement emprunté' }}
-        </p>
-
-        <div v-if="isReserved" class="reservation-badge" role="status">
-          ✓ Vous avez réservé cet ouvrage (enregistré dans vos réservations).
-        </div>
-
-        <div class="book-detail__desc">
-          <h2 class="book-detail__desc-title">Résumé de l'œuvre</h2>
-          <p>{{ book.summary }}</p>
-        </div>
-
-        <div class="book-detail__actions">
-          <RouterLink to="/catalogue" class="back-link">
-            ← Retour au catalogue
-          </RouterLink>
-
-          <BaseButton
-            :disabled="!book.available"
-            variant="primary"
-            @click="openModal = true"
-          >
-            {{ isReserved ? 'Réserver à nouveau' : 'Réserver ce livre' }}
-          </BaseButton>
-        </div>
-      </div>
-    </article>
-
-    <!-- Modale de réservation accessible -->
     <BaseModal
       :open="openModal"
       :title="book ? 'Réserver : ' + book.title : 'Réservation'"
@@ -223,6 +282,7 @@ onMounted(loadBook)
             id="res-date"
             v-model="resForm.pickupDate"
             type="date"
+            :min="todayIso"
             class="field__input"
             @blur="resTouched.pickupDate = true"
             :aria-invalid="resTouched.pickupDate && !!resErrors.pickupDate"
@@ -252,54 +312,86 @@ onMounted(loadBook)
 
 <style scoped>
 .book-view-page {
-  max-width: 1000px;
+  max-width: 1120px;
   margin: var(--space-6) auto;
   padding: 0 var(--space-4);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: var(--space-4);
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.breadcrumb a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+  text-decoration: underline;
 }
 
 .status-loading {
   text-align: center;
   padding: var(--space-6);
   font-size: var(--fs-300);
-  color: #64748b;
+  color: var(--color-muted);
 }
 
 .status-error {
   text-align: center;
   padding: var(--space-6);
+  background: var(--color-danger-soft);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+  border-radius: var(--radius-lg);
   color: var(--color-danger);
 }
 
 .book-detail {
   background: var(--color-surface);
-  border-radius: var(--radius);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: var(--space-6);
+  grid-template-columns: 320px 1fr;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--color-border);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 780px) {
   .book-detail {
     grid-template-columns: 1fr;
   }
 }
 
 .book-detail__media {
-  background: var(--color-bg);
+  background: var(--color-surface-alt);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: var(--space-4);
+  padding: var(--space-6);
+  border-right: 1px solid var(--color-border);
+}
+
+@media (max-width: 780px) {
+  .book-detail__media {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
 }
 
 .book-detail__cover {
-  max-width: 100%;
+  max-width: 240px;
+  width: 100%;
   height: auto;
-  border-radius: calc(var(--radius) / 2);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.22);
 }
 
 .book-detail__body {
@@ -311,35 +403,73 @@ onMounted(loadBook)
 .book-detail__tag {
   display: inline-block;
   align-self: flex-start;
-  background: rgba(31, 111, 84, 0.1);
+  background: var(--color-primary-soft);
   color: var(--color-primary);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
   margin-bottom: var(--space-2);
 }
 
 .book-detail__title {
-  margin: 0 0 var(--space-2) 0;
-  font-size: 2rem;
+  margin: 0 0 0.35rem 0;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
   color: var(--color-text);
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .book-detail__meta {
   margin: 0 0 var(--space-4) 0;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: var(--fs-400);
 }
 
-.book-detail__status {
-  margin: 0 0 var(--space-2) 0;
+.book-detail__meta strong {
+  color: var(--color-text);
+}
+
+.book-detail__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .book-detail__specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.spec-item__label {
+  font-size: 0.75rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.spec-item__value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.book-detail__status {
   color: var(--color-primary);
-  font-size: 1rem;
 }
 
 .book-detail__status--off {
@@ -347,18 +477,24 @@ onMounted(loadBook)
 }
 
 .reservation-badge {
-  background: rgba(31, 111, 84, 0.1);
+  background: var(--color-primary-soft);
   color: var(--color-primary);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: var(--space-4);
-  border: 1px solid rgba(31, 111, 84, 0.25);
+  border: 1px solid var(--color-primary-border);
+}
+
+.reservation-badge a {
+  color: inherit;
+  margin-left: 0.35rem;
+  text-decoration: underline;
 }
 
 .book-detail__desc {
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--color-border);
   padding-top: var(--space-4);
   margin-bottom: var(--space-6);
   flex: 1;
@@ -371,8 +507,8 @@ onMounted(loadBook)
 }
 
 .book-detail__desc p {
-  color: #475569;
-  line-height: 1.6;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -382,17 +518,37 @@ onMounted(loadBook)
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-4);
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--color-border);
   padding-top: var(--space-4);
+}
+
+.book-detail__cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .back-link {
   color: var(--color-primary);
-  text-decoration: underline;
+  text-decoration: none;
   font-weight: 600;
 }
 
-/* Formulaire modale */
+.back-link:hover,
+.back-link:focus-visible {
+  text-decoration: underline;
+}
+
+.related-section {
+  margin-top: var(--space-8);
+}
+
+.related-section__title {
+  margin: 0 0 var(--space-4);
+  font-size: 1.45rem;
+  color: var(--color-text);
+}
+
 .modal-form {
   display: flex;
   flex-direction: column;
@@ -412,8 +568,8 @@ onMounted(loadBook)
 }
 
 .field__input {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid #cbd5e1;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-input-border);
   border-radius: var(--radius);
   font-family: inherit;
   font-size: var(--fs-400);
@@ -448,7 +604,7 @@ onMounted(loadBook)
 .btn-cancel {
   background: transparent;
   border: none;
-  color: #64748b;
+  color: var(--color-muted);
   font-family: inherit;
   font-size: var(--fs-400);
   cursor: pointer;
@@ -471,7 +627,7 @@ onMounted(loadBook)
 }
 
 .modal-success__hint {
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 0.875rem;
   margin-bottom: var(--space-4);
 }
