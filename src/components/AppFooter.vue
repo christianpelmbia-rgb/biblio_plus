@@ -30,7 +30,7 @@
         </p>
         <p class="app-footer__info">
           <strong>Adresse :</strong><br />
-          12 rue des Livres, 75000 Paris<br />
+          12 rue des Livres, Douala<br />
           <a href="tel:+33142000000">01 42 00 00 00</a>
         </p>
       </div>

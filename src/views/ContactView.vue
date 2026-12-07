@@ -74,7 +74,7 @@ function resetForm() {
 
           <div class="info-card__block">
             <h3>Adresse</h3>
-            <p>12 rue des Livres<br />75000 Paris</p>
+            <p>12 rue des Livres<br />Douala</p>
           </div>
 
           <div class="info-card__block">
